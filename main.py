@@ -1,5 +1,6 @@
 import serial
 import time
+import argparse
 
 class RelayController:
     def __init__(self, port='COM3', baudrate=9600):
@@ -129,4 +130,9 @@ def find_arduino_port():
     print("❌ Arduino не знайдено")
     return None
 
-example_basic(5)
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--seconds', '-s', type = float, default='3.0', help='секунди')
+args = parser.parse_args()
+
+example_basic(args.seconds)
